@@ -186,3 +186,61 @@ html.is-still { scroll-behavior: auto; }
 .photo-credit > div { display: grid; gap: .25rem; }
 .photo-credit strong { font-size: 1.05rem; color: var(--paper); }
 @media (max-width:640px) { .hero-picture .photo-credit { grid-template-columns: 1fr; } }
+
+.lead-survey, .council-deck {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.lead-survey svg, .council-deck svg, .section-current svg { display: block; width: 100%; height: 100%; }
+.visual-title, .visual-note {
+  position: absolute;
+  left: .8rem;
+  padding: .27rem .55rem;
+  border-radius: .2rem;
+  background: #f5fbf9;
+  color: #154b57;
+}
+.visual-title { top: .75rem; font-size: .85rem; font-weight: 700; }
+.visual-note { bottom: .7rem; font-size: .72rem; }
+.survey-level { animation: survey-density 6s ease-in-out var(--delay) infinite alternate; }
+.survey-track, .section-current path { animation: current-dots 4s linear infinite; }
+.survey-pulse { transform-box: fill-box; transform-origin: center; animation: survey-pulse 3s ease-out infinite; }
+.council-deck {
+  display: grid;
+  align-content: center;
+  gap: .8rem;
+  padding: 1rem;
+  background: radial-gradient(ellipse at 75% 0%, #126d82, #092f46 68%);
+  color: #eaf9f8;
+}
+.council-deck svg { position: absolute; inset: 0; z-index: -1; }
+.council-kicker { font-size: .83rem; font-weight: 700; }
+.council-log { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+.council-log span {
+  display: grid;
+  gap: .2rem;
+  padding: .48rem .65rem;
+  border: 1px solid #a1ecea59;
+  border-left: 3px solid #51c9c9;
+  background: #092f46e8;
+  font-size: .72rem;
+  animation: deck-signal 5s ease-in-out var(--delay) infinite;
+}
+.council-log b { font-size: .88rem; color: #fff; }
+.council-signal { animation: council-current 7s linear infinite; }
+.section-current { height: 34px; background: #f5fbfc; overflow: hidden; pointer-events: none; }
+.section-current path {
+  stroke: #188499;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 7;
+  vector-effect: non-scaling-stroke;
+}
+@keyframes current-dots { to { stroke-dashoffset: -32; } }
+@keyframes council-current { to { stroke-dashoffset: -100; } }
+@keyframes survey-density { from { opacity: .76; } to { opacity: 1; } }
+@keyframes survey-pulse { from { transform: scale(.55); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes deck-signal { 0%, 100% { border-left-color: #51c9c9; } 24% { border-left-color: #e7fffa; } }
