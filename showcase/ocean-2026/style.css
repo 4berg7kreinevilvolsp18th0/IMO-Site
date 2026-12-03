@@ -302,3 +302,12 @@ html.is-still { scroll-behavior: auto; }
 .council-topics h2 { font-size:clamp(1.2rem,3vw,1.6rem); margin:0 0 .35rem; }
 .council-topics p { margin:0 0 .55rem; }
 @media(max-width:540px){.council-crossing{grid-template-columns:4.75rem 1fr auto;gap:.6rem;padding:.65rem}.crossing-copy span{font-size:.78rem}.crossing-scene{min-height:42px}.council-window span{font-size:.78rem}}
+
+.channel-entry { justify-self:start; }
+.channel-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin:1.5rem 0; }
+.channel-card { display:grid; align-content:start; grid-template-rows:auto auto 1fr auto; gap:.5rem; padding:clamp(.95rem,2.5vw,1.4rem); background:#fff; border:1px solid #c3dee6; border-top:3px solid #00899d; border-radius:.45rem; }
+.channel-card h2 { margin:0; font-size:clamp(1.15rem,2.5vw,1.42rem); line-height:1.2; overflow-wrap:anywhere; }
+.channel-card p { margin:0; }
+.channel-card .eyebrow { color:#005a7f; font-size:.72rem; }
+.channel-card a { justify-self:start; display:inline-flex; align-items:center; min-height:2.65rem; }
+@media(max-width:640px){.channel-grid{grid-template-columns:1fr}}
