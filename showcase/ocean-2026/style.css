@@ -511,22 +511,23 @@ html.is-still { scroll-behavior: auto; }
   --tone: #235c62;
   --wash: #d7efea;
   grid-column: 1 / -1;
-  grid-template: auto / minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1rem, 4vw, 3rem);
+  grid-template: auto auto / minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
 }
 .field-film-copy { display: grid; align-content: center; gap: .85rem; }
 .channel-hub .channel-film h2 { font-size: clamp(2.15rem, 5vw, 4.1rem); }
+.field-film-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.8rem, 3vw, 1.7rem);
+}
 .field-film-photo img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1.45;
-  object-fit: cover;
-  object-position: 50% 34%;
   border-radius: .45rem;
 }
 .field-film-photo figcaption { display: grid; gap: .15rem; margin-top: .65rem; font-size: .85rem; }
 @media (max-width: 640px) {
   .header .nav-projects { padding-inline: .45rem; }
-  .channel-hub .channel-film { grid-template-columns: minmax(0, 1fr); }
+  .field-film-gallery { grid-template-columns: minmax(0, 1fr); }
 }
