@@ -244,3 +244,14 @@ html.is-still { scroll-behavior: auto; }
 @keyframes survey-density { from { opacity: .76; } to { opacity: 1; } }
 @keyframes survey-pulse { from { transform: scale(.55); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
 @keyframes deck-signal { 0%, 100% { border-left-color: #51c9c9; } 24% { border-left-color: #e7fffa; } }
+
+.council-project-art { background: #08283e; }
+.council-octopus { display: block; width: 100%; height: 100%; }
+.council-octopus text { fill: #e9fbff; font-size: 15px; font-weight: 700; }
+.council-octopus .octo-caption { fill: #153e56; font-size: 12px; }
+.octo-arm { animation: octo-sway 4.4s ease-in-out var(--octo-delay) infinite alternate; }
+.octo-impulse { stroke-dashoffset: 10; animation: octo-current 3.8s linear var(--octo-delay) infinite; }
+.octo-eyes { transform-box: fill-box; transform-origin: center; animation: octo-blink 5.6s ease-in-out infinite; }
+@keyframes octo-sway { to { transform: translateY(2px); } }
+@keyframes octo-current { to { stroke-dashoffset: -90; } }
+@keyframes octo-blink { 0%, 46%, 51%, 100% { transform: scaleY(1); } 48.5% { transform: scaleY(.18); } }
