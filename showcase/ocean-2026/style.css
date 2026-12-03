@@ -406,7 +406,7 @@ html.is-still { scroll-behavior: auto; }
 .channel-hub .channel-sea { --tone: #135774; --wash: #d8f5fb; }
 .channel-hub .channel-field { --tone: #356044; --wash: #e9f4df; }
 .channel-hub .channel-digital { --tone: #594381; --wash: #f0e9fb; }
-.channel-hub .channel-school { --tone: #235766; --wash: #e0f1f2; grid-column: 1 / -1; }
+.channel-hub .channel-school { --tone: #235766; --wash: #e0f1f2; }
 .channel-hub .channel-night {
   grid-column: 1 / -1;
   grid-template: auto / minmax(0,1fr) minmax(0,.65fr);
@@ -452,3 +452,48 @@ html.is-still { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) {
   .hero-beam { animation: none; }
 }
+
+
+/* Contact lighthouse */
+.contact { overflow: clip; }
+.contact > .section-shell { position: relative; isolation: isolate; }
+.contact .section-heading { padding-inline-end: clamp(3.4rem, 9vw, 7.5rem); }
+.contact-lighthouse {
+  position: absolute;
+  top: -.55rem;
+  inset-inline-end: clamp(1.25rem, 6vw, 6rem);
+  width: clamp(3rem, 8vw, 5.5rem);
+  height: auto;
+  pointer-events: none;
+}
+.contact-lamp { filter: drop-shadow(0 0 5px #ffe5a7); }
+.contact-beam {
+  position: absolute;
+  z-index: -1;
+  top: var(--beam-y, 0);
+  left: var(--beam-x, 0);
+  width: 1px;
+  height: 3rem;
+  transform-origin: left center;
+  transform: translateY(-50%) rotate(var(--beam-angle, 150deg)) scaleX(var(--beam-length, 0));
+  clip-path: polygon(0 48%, 100% 0, 100% 100%, 0 52%);
+  background: linear-gradient(90deg, #ffeab796, #ffeab74d 82%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .3s ease-out, opacity .2s ease;
+}
+.contact [data-beam-active] {
+  outline: 2px solid #ffe9a8;
+  outline-offset: 4px;
+  box-shadow: 0 0 1.35rem #ffe9a880;
+}
+.contact footer [data-beam-active] { outline-color: #8a5b13; }
+.contact [data-beam-active]:focus-visible { outline-style: dashed; }
+.contact .section-shell[data-lighthouse-active] > .contact-beam { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .contact-beam { transition: none; }
+}
+
+.channel-hub .channel-cats { --tone: #764736; --wash: #f8e8d7; }
+.channel-hub .channel-hydro { --tone: #2f624d; --wash: #ddf4e8; }
+.channel-hub .channel-carbon { --tone: #3f5276; --wash: #e5edf8; }
