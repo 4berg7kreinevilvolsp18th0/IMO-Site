@@ -85,6 +85,7 @@ function renderQuiz(focus = false) {
   }
   if (focus) quiz.querySelector('h3').focus({ preventScroll: true });
 }
+if (quiz && back && stepLabel && stepBar) {
 quiz.addEventListener('click', event => {
   const choice = event.target.closest('[data-route]');
   if (choice) {
@@ -104,3 +105,4 @@ back.addEventListener('click', () => {
   renderQuiz(true);
 });
 renderQuiz();
+}
