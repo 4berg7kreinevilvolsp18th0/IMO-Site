@@ -255,3 +255,10 @@ html.is-still { scroll-behavior: auto; }
 @keyframes octo-sway { to { transform: translateY(2px); } }
 @keyframes octo-current { to { stroke-dashoffset: -90; } }
 @keyframes octo-blink { 0%, 46%, 51%, 100% { transform: scaleY(1); } 48.5% { transform: scaleY(.18); } }
+
+.octo-body { transform-box: fill-box; transform-origin: center bottom; animation: octo-float 5s ease-in-out infinite; }
+.octo-bubbles circle { animation: octo-bubble 5.8s ease-in-out var(--bubble-delay) infinite; }
+.octo-beacon { transform-box: fill-box; transform-origin: center; opacity: 0; animation: octo-beacon 3.8s ease-out var(--octo-delay) infinite; }
+@keyframes octo-float { 0%, 100% { transform: translateY(0) rotate(-1.3deg); } 50% { transform: translateY(-4px) rotate(1.3deg); } }
+@keyframes octo-bubble { 0% { opacity: 0; transform: translate(0, 12px); } 20% { opacity: .54; } 75% { opacity: .27; } 100% { opacity: 0; transform: translate(8px, -46px); } }
+@keyframes octo-beacon { 0%, 87%, 100% { opacity: 0; transform: scale(.72); } 92% { opacity: .62; } 99% { opacity: 0; transform: scale(1.7); } }
