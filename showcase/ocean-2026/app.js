@@ -1,33 +1,106 @@
 'use strict';
-document.documentElement.classList.add('js');
-const projectData=[{"key":"field","type":"ПОЛЕВАЯ НАУКА + КОД","title":"Экспедиция начинается<br>с одной точки","short":"Полевой дневник","desc":"Приложение, которое я создаю для студентов ИМО: координаты, фотографии и записи о пробах работают даже без интернета.","status":"Прототип, испытан на практиках","link":"https://github.com/4berg7kreinevilvolsp18th0/Imo_field_journal","linkText":"Посмотреть разработку","detail":"«Полевой дневник» я разрабатываю в рамках СНО ИМО. Географы, экологи и биологи помогали тестировать его на студенческих практиках. Прототип также использовали в исследованиях моего научного руководителя в Грузии, Казахстане и Вьетнаме. Сейчас дорабатываю его по отзывам. В приложении есть экспедиции, точки наблюдений, пробы, фотографии, локальная база и экспорт CSV.","demo":"field"},{"key":"lead","type":"ЭКОЛОГИЯ + ДАННЫЕ","title":"Увидеть то,<br>что скрыто в почве","short":"След свинца","desc":"Моё исследование загрязнения почв Шымкента стало основой кейса, с которым школьники работали в «Океане».","status":"Исследование и образовательный кейс","link":"https://github.com/4berg7kreinevilvolsp18th0","linkText":"Другие мои разработки","detail":"В моей исследовательской работе соединяются измерения содержания свинца в почвах, статистика и пространственный анализ. Для школьного кейса «След свинца» мы используем реальные материалы исследования: учимся читать таблицу измерений, сравнивать участки и объяснять карту. Так научная задача превращается в понятную командную работу.","demo":"lead"},{"key":"quiz","type":"ДИЗАЙН + ВЕБ","title":"Вопрос, который<br>становится приключением","short":"Квизы и сайты","desc":"Делаю цифровые проекты для студенческих событий: от профориентационного квиза до платформы тестов WaveCraft.","status":"Веб-проекты","link":"https://iwo-abiturient-quiz-2026.vercel.app","linkText":"Открыть квиз для абитуриентов","detail":"В моих проектах есть профориентационный квиз ИМО, WaveCraft / IWO Tests, страницы Дня карьеры и сайт выборов студсовета. Для меня разработка начинается с задачи человека: как помочь выбрать, разобраться, пройти игру или найти нужную информацию. Проекты развиваются, у каждого своя степень готовности.","demo":"quiz"},{"key":"council","type":"ЛЮДИ + ИДЕИ","title":"Хорошая идея<br>находит свою команду","short":"Студенческий совет ИМО","desc":"Занимаюсь студсоветом: помогаю собирать людей, организовывать события и превращать предложения студентов в конкретные дела.","status":"Студенческие инициативы","link":"https://t.me/imo_council","linkText":"Жизнь студсовета","detail":"Студенческий совет ИМО занимается событиями, поддержкой инициатив и вопросами студентов. Здесь можно попробовать организацию, медиа, научные форматы и командную работу. Я участвую в этой работе и создаю цифровые инструменты для неё. ScienceSpeak и курс по прототипированию остаются направлениями в проработке.","demo":"council"}];
-const revealNodes=document.querySelectorAll('.reveal');
-const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-let moving=!reduced.matches;
-try{const saved=sessionStorage.getItem('imo-motion');if(saved!==null)moving=saved==='on';}catch(e){}
-const motionButton=document.getElementById('motion');
-let frame=0,visible=true,heroVisible=true;
-function updateMotion(){document.documentElement.classList.toggle('is-still',!moving);motionButton.setAttribute('aria-pressed',String(moving));motionButton.setAttribute('aria-label',moving?'Отключить анимацию':'Включить анимацию');motionButton.firstElementChild.textContent=moving?'Ⅱ':'▷';if(moving)startParticles();}
-motionButton.addEventListener('click',()=>{moving=!moving;try{sessionStorage.setItem('imo-motion',moving?'on':'off');}catch(e){}updateMotion();});
-if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.08});revealNodes.forEach(node=>observer.observe(node));new IntersectionObserver(e=>{heroVisible=e[0].isIntersecting;if(heroVisible)startParticles();},{threshold:0}).observe(document.getElementById('home'));}else revealNodes.forEach(n=>n.classList.add('visible'));
-const canvas=document.getElementById('plankton');const ctx=canvas.getContext('2d');let particles=[],width=0,height=0,prev=0;
-function resize(){width=window.innerWidth;height=Math.min(window.innerHeight,1150);const ratio=Math.min(window.devicePixelRatio||1,1.5);canvas.width=width*ratio;canvas.height=height*ratio;canvas.style.height=height+'px';ctx?.setTransform(ratio,0,0,ratio,0,0);particles=Array.from({length:width<720?28:65},()=>({x:Math.random()*width,y:Math.random()*height,r:.4+Math.random()*1.2,s:.12+Math.random()*.3,a:.12+Math.random()*.4}));}
-function draw(t){frame=0;if(!moving||!visible||!heroVisible||!ctx)return;if(t-prev>32){ctx.clearRect(0,0,width,height);particles.forEach(p=>{p.y-=p.s;if(p.y<0){p.y=height;p.x=Math.random()*width;}ctx.beginPath();ctx.arc(p.x+Math.sin(t*.00025+p.y)*7,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(145,242,220,'+p.a+')';ctx.fill();});prev=t;}frame=requestAnimationFrame(draw);}
-function startParticles(){if(!frame&&moving&&visible&&heroVisible)frame=requestAnimationFrame(draw);}
-resize();updateMotion();window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible)startParticles();});
-reduced.addEventListener('change',e=>{moving=!e.matches;updateMotion();});
-if(window.matchMedia('(pointer:fine)').matches){document.querySelector('.hero').addEventListener('pointermove',e=>{if(moving){document.querySelector('.hero-art').style.setProperty('--mx',((e.clientX/window.innerWidth-.5)*14)+'px');document.querySelector('.hero-art').style.setProperty('--my',((e.clientY/window.innerHeight-.5)*10)+'px');}},{passive:true});}
-const dialog=document.getElementById('project-dialog');let opener=null;
-document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>{const p=projectData.find(x=>x.key===button.dataset.project);opener=button;document.getElementById('dialog-type').textContent=p.type;document.getElementById('dialog-title').textContent=p.short;document.getElementById('dialog-body').textContent=p.detail;const link=document.getElementById('dialog-link');link.href=p.link;link.textContent=p.linkText;dialog.showModal();}));
-dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{const box=dialog.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)dialog.close();});dialog.addEventListener('close',()=>opener?.focus());
-const questions=[
- {title:'Что хочется попробовать?',answers:[['Понять, что происходит с природой','science'],['Придумать приложение или сайт','digital'],['Собрать людей вокруг своей идеи','team']]},
- {title:'Что тебе ближе в работе?',answers:[['Наблюдать и сравнивать данные','science'],['Делать и проверять, как работает','digital'],['Обсуждать идеи и договариваться','team']]},
- {title:'Какой результат радует больше?',answers:[['Карта, которая объясняет наблюдения','science'],['Инструмент, которым пользуются люди','digital'],['Событие, которое мы сделали вместе','team']]}
-];const routes={
-science:{title:'Твой маршрут: исследовать',body:'Начни с «Полевого дневника» и «Следа свинца». Здесь можно увидеть, как наблюдения превращаются в данные, а данные помогают задать следующий вопрос.',anchor:'field',label:'Посмотреть научные проекты'},
-digital:{title:'Твой маршрут: создавать',body:'Загляни в квизы и разработку «Полевого дневника». Экология, данные и код могут встретиться в одном проекте. Попробуй придумать инструмент для своей задачи.',anchor:'quiz',label:'Посмотреть цифровые проекты'},
-team:{title:'Твой маршрут: объединять',body:'Начни со студенческих инициатив. События, медиа и научное общение дают много способов найти команду. Присмотрись к жизни студсовета ИМО.',anchor:'council',label:'Узнать о студсовете'}
-};let step=0,answers=[];const content=document.getElementById('quiz-content'),back=document.getElementById('quiz-back');
-function renderQuiz(){document.getElementById('step-label').textContent=step<3?'ВОПРОС '+(step+1)+' ИЗ 3':'ТВОЙ МАРШРУТ';document.getElementById('step-bar').style.width=(step<3?(step+1)/3*100:100)+'%';back.hidden=step===0;if(step<3){content.innerHTML='<h3 tabindex="-1">'+questions[step].title+'</h3>'+questions[step].answers.map((a,i)=>'<button class="answer-button" data-answer="'+i+'" type="button"><span>0'+(i+1)+'</span>'+a[0]+'</button>').join('');content.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{answers[step]=questions[step].answers[Number(b.dataset.answer)][1];step++;renderQuiz();content.querySelector('h3')?.focus({preventScroll:true});}));}else{const score={science:0,digital:0,team:0};answers.forEach(a=>score[a]++);let key=answers[0];Object.keys(score).forEach(k=>{if(score[k]>score[key])key=k;});const r=routes[key];content.innerHTML='<div class="quiz-result"><span class="result-kicker">С ЧЕГО МОЖНО НАЧАТЬ</span><h3 tabindex="-1">'+r.title+'</h3><p>'+r.body+'</p><div class="result-links"><a class="button dark-button" href="#'+r.anchor+'">'+r.label+'</a><a href="https://t.me/imo_council" target="_blank" rel="noopener noreferrer">Сохранить связь с ИМО</a></div><button class="quiz-back" id="restart" type="button">Попробовать другой маршрут</button></div>';content.querySelector('#restart').addEventListener('click',()=>{step=0;answers=[];renderQuiz();});}}
-back.addEventListener('click',()=>{if(step>0){step--;answers.length=step;renderQuiz();}});renderQuiz();
+
+const motionButton = document.getElementById('motion');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let paused = motionPreference.matches;
+try {
+  paused = paused || sessionStorage.getItem('imo-motion') === 'off';
+} catch {
+  // Some browsing contexts disable session storage.
+}
+function updateMotion() {
+  document.documentElement.classList.toggle('is-still', paused);
+  motionButton.setAttribute('aria-pressed', String(!paused));
+  motionButton.firstElementChild.textContent = paused ? '▷' : 'Ⅱ';
+}
+motionButton.hidden = false;
+motionButton.addEventListener('click', () => {
+  paused = !paused;
+  updateMotion();
+  try {
+    sessionStorage.setItem('imo-motion', paused ? 'off' : 'on');
+  } catch {}
+});
+motionPreference.addEventListener('change', event => {
+  paused = event.matches;
+  updateMotion();
+});
+updateMotion();
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: .04 });
+  document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  document.documentElement.classList.add('motion-ready');
+}
+
+const questions = [
+  {
+    title: 'Что хочется попробовать?',
+    answers: [['Понять, что происходит с природой', 'science'], ['Придумать приложение или сайт', 'digital'], ['Собрать людей вокруг своей идеи', 'team']]
+  },
+  {
+    title: 'Что тебе ближе в работе?',
+    answers: [['Наблюдать и сравнивать данные', 'science'], ['Делать и проверять, как работает', 'digital'], ['Обсуждать идеи и договариваться', 'team']]
+  },
+  {
+    title: 'Какой результат радует больше?',
+    answers: [['Карта, которая объясняет наблюдения', 'science'], ['Инструмент, которым пользуются люди', 'digital'], ['Событие, которое команда сделала вместе', 'team']]
+  }
+];
+const routes = {
+  science: { title: 'Твой маршрут — исследовать', body: 'Начни с «Полевого дневника» и «Следа свинца». Посмотри, как наблюдения становятся данными и помогают задать следующий вопрос.', anchor: 'field', label: 'К научным проектам' },
+  digital: { title: 'Твой маршрут — создавать', body: 'Посмотри квиз ИМО или «Полевой дневник». Подумай, какой сайт, прибор или приложение пригодится для твоей задачи.', anchor: 'quiz', label: 'К цифровым проектам' },
+  team: { title: 'Твой маршрут — объединять', body: 'Узнай, что делает студсовет. Мероприятия, медиа и научное общение помогают найти команду.', anchor: 'council', label: 'К студенческим инициативам' }
+};
+let step = 0;
+const answers = [];
+const quiz = document.getElementById('quiz-content');
+const back = document.getElementById('quiz-back');
+const stepLabel = document.getElementById('step-label');
+const stepBar = document.getElementById('step-bar');
+
+function renderQuiz(focus = false) {
+  const question = questions[step];
+  stepLabel.textContent = question ? 'ВОПРОС ' + (step + 1) + ' ИЗ ' + questions.length : 'ТВОЙ МАРШРУТ';
+  stepBar.style.width = Math.min((step + 1) / questions.length * 100, 100) + '%';
+  back.hidden = step === 0;
+  if (question) {
+    quiz.innerHTML = '<h3 tabindex="-1">' + question.title + '</h3>' + question.answers.map(([label, route]) =>
+      '<button class="answer-button" type="button" data-route="' + route + '">' + label + '</button>'
+    ).join('');
+  } else {
+    const scores = { science: 0, digital: 0, team: 0 };
+    for (const answer of answers) scores[answer]++;
+    const best = answers.reduce((current, answer) => scores[answer] > scores[current] ? answer : current);
+    const route = routes[best];
+    quiz.innerHTML = '<div class="quiz-result"><h3 tabindex="-1">' + route.title + '</h3><p>' + route.body +
+      '</p><div class="result-links"><a class="button button-primary" href="#' + route.anchor + '">' + route.label +
+      '</a></div><button class="quiz-back" type="button" id="restart">Попробовать другой маршрут</button></div>';
+  }
+  if (focus) quiz.querySelector('h3').focus({ preventScroll: true });
+}
+quiz.addEventListener('click', event => {
+  const choice = event.target.closest('[data-route]');
+  if (choice) {
+    answers.push(choice.dataset.route);
+    step++;
+    renderQuiz(true);
+  } else if (event.target.closest('#restart')) {
+    answers.length = 0;
+    step = 0;
+    renderQuiz(true);
+  }
+});
+back.addEventListener('click', () => {
+  if (step === 0) return;
+  answers.pop();
+  step--;
+  renderQuiz(true);
+});
+renderQuiz();
