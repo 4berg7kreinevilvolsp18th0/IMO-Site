@@ -106,3 +106,70 @@ back.addEventListener('click', () => {
 });
 renderQuiz();
 }
+
+
+function setupContactLighthouse() {
+  const shell = document.querySelector('.contact > .section-shell');
+  const beam = shell?.querySelector('.contact-beam');
+  const lamp = shell?.querySelector('.contact-lamp');
+  if (!beam || !lamp) return;
+
+  let hoveredLink = null;
+  let focusedLink = null;
+  let litLink = null;
+  let angle = 150;
+
+  function pointBeam() {
+    const target = hoveredLink || focusedLink;
+    if (target !== litLink) {
+      litLink?.removeAttribute('data-beam-active');
+      target?.setAttribute('data-beam-active', '');
+      litLink = target;
+    }
+    shell.toggleAttribute('data-lighthouse-active', Boolean(target));
+    if (!target) return;
+
+    const shellBox = shell.getBoundingClientRect();
+    const lampBox = lamp.getBoundingClientRect();
+    const linkBox = target.getBoundingClientRect();
+    const x = lampBox.left + lampBox.width / 2;
+    const y = lampBox.top + lampBox.height / 2;
+    const dx = linkBox.left + linkBox.width / 2 - x;
+    const dy = linkBox.top + linkBox.height / 2 - y;
+    const nextAngle = Math.atan2(dy, dx) * 180 / Math.PI;
+    angle += ((nextAngle - angle + 180) % 360 + 360) % 360 - 180;
+
+    beam.style.setProperty('--beam-x', (x - shellBox.left) + 'px');
+    beam.style.setProperty('--beam-y', (y - shellBox.top) + 'px');
+    beam.style.setProperty('--beam-angle', angle + 'deg');
+    beam.style.setProperty('--beam-length', String(Math.hypot(dx, dy) + 16));
+  }
+
+  function contactLink(node) {
+    const link = node instanceof Element ? node.closest('a[href]') : null;
+    return shell.contains(link) ? link : null;
+  }
+
+  shell.addEventListener('pointerover', event => {
+    if (event.pointerType === 'touch') return;
+    hoveredLink = contactLink(event.target);
+    pointBeam();
+  });
+  shell.addEventListener('pointerout', event => {
+    if (event.pointerType === 'touch') return;
+    hoveredLink = contactLink(event.relatedTarget);
+    pointBeam();
+  });
+  shell.addEventListener('focusin', event => {
+    focusedLink = contactLink(event.target);
+    pointBeam();
+  });
+  shell.addEventListener('focusout', event => {
+    focusedLink = contactLink(event.relatedTarget);
+    pointBeam();
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(pointBeam).observe(shell);
+  else window.addEventListener('resize', pointBeam);
+}
+
+setupContactLighthouse();
