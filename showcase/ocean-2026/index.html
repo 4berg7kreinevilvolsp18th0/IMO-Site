@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#15292e">
+  <meta name="theme-color" content="#005a7f">
   <title>Океан начинается с тебя — ИМО ДВФУ</title>
   <meta name="description" content="Что делают студенты Института Мирового океана ДВФУ: полевые исследования, цифровые проекты и планы СНО. Выбери свой маршрут.">
   <meta property="og:title" content="Океан начинается с тебя">
@@ -11,6 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://imo-expedition.vercel.app/coast.webp">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
@@ -18,7 +19,7 @@
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="header">
     <div class="header-inner">
-      <a class="brand" href="#home"><strong>ИМО</strong><span>Институт Мирового океана<br>ДВФУ</span></a>
+      <a class="brand" href="#home"><img class="brand-logo" src="/imo-logo.png" width="1817" height="1088" alt="Study Ocean"><span>Институт Мирового океана<br>ДВФУ</span></a>
       <nav aria-label="Основная навигация">
         <a href="#projects">Проекты</a>
         <a href="#upcoming">Что готовится</a>
@@ -96,7 +97,7 @@
             <div class="project-art"><div class="council-art" aria-hidden="true"><div class="orb orb-a">наука</div><div class="orb orb-b">медиа</div><div class="orb orb-c">события</div><div class="orb orb-d">твоя идея</div><svg viewBox="0 0 520 270"><path d="M130 70 L390 80 L365 220 L160 200 Z M130 70 L365 220 M390 80 L160 200" fill="none" stroke="#809cea" stroke-width="1" stroke-dasharray="4 6"/></svg><span class="council-center">ВМЕСТЕ</span></div></div>
             <div class="project-copy">
               <p class="eyebrow">СТУДЕНЧЕСКАЯ ЖИЗНЬ</p>
-              <h3>Студенческий совет</h3>
+              <h3 class="council-heading"><img src="/council-logo.jpg" width="1092" height="1092" loading="lazy" alt="">Студенческий совет</h3>
               <p>Команда ИМО организует события, помогает продвигать идеи студентов и поднимает вопросы учёбы и быта.</p>
               <p class="project-status">Студенческие инициативы</p>
               <details class="project-details">
@@ -162,7 +163,15 @@
           <a class="button button-outline" href="https://t.me/imo_council" target="_blank" rel="noopener noreferrer">Студсовет в Telegram</a>
           <a class="button button-outline" href="https://vk.com/imo_council" target="_blank" rel="noopener noreferrer">Студсовет во ВКонтакте</a>
         </div>
-        <footer><span>ИМО ДВФУ</span><a href="/slide">Слайд с QR-кодом</a></footer>
+        <footer><a class="university-mark" href="https://www.dvfu.ru/" aria-label="Дальневосточный федеральный университет"><img src="https://studizba.com/uploads/high-schools/26-dvfu-75679.png" alt="ДВФУ" width="125" height="48" loading="lazy"></a><a href="/slide">Слайд с QR-кодом</a></footer>
+        <details class="credits">
+          <summary>Источники и лицензии</summary>
+          <ul>
+            <li>Фото «Мыс Тобизина» — <a href="https://commons.wikimedia.org/wiki/File:Tobizin_cape_2022_silberra50.jpg">Артём Светлов</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Уменьшено и кадрировано при показе.</li>
+            <li>Шрифт Ubuntu — Canonical, <a href="https://canonical.com/legal/font-licence">Ubuntu Font Licence 1.0</a>.</li>
+            <li>Логотипы ИМО и Студсовета — из материалов <a href="https://github.com/4berg7kreinevilvolsp18th0/IWO_Abiturient_quiz_2026/tree/main/static/branding">квиза ИМО</a>. Логотип ДВФУ — <a href="https://studizba.com/uploads/high-schools/26-dvfu-75679.png">файл изображения</a>, <a href="https://www.dvfu.ru/about/corporate-identity/FEFU_guide.pdf">руководство по фирменному стилю</a>. Права на знаки принадлежат их владельцам.</li>
+          </ul>
+        </details>
       </div>
     </section>
   </main>
