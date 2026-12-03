@@ -126,7 +126,11 @@ main { background: var(--ink); }
 .answer-button:hover { background: #d2eef0; }
 .quiz-back { border: 0; border-bottom: 1px solid currentColor; color: var(--rust); background: transparent; padding: .35rem 0; margin-top: .9rem; font-weight: 650; font-size: .9rem; }
 .quiz-result p { color: var(--body); }
-.contact { background: var(--ink); color: var(--paper); padding: clamp(3.25rem, 7vw, 5.5rem) 0 0; }
+.contact {
+  background: linear-gradient(145deg, #075c76 0%, #07536b 50%, #073e56 100%);
+  color: var(--paper);
+  padding: clamp(3.25rem, 7vw, 5.5rem) 0 0;
+}
 .contact .section-heading { margin-bottom: 1.25rem; }
 .contact .section-heading p { color: #e0eff3; }
 footer { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; justify-content: space-between; border-top: 1px solid #ffffff42; padding: 1.3rem 0; margin-top: 3.25rem; font-size: .88rem; }
@@ -320,14 +324,41 @@ html.is-still { scroll-behavior: auto; }
 .header .motion-toggle { color: inherit; border-color: #0c4c6480; flex-shrink: 0; }
 .header :focus-visible { outline-color: #12647b; }
 .contact footer {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  padding: .4rem clamp(.9rem, 3vw, 2rem);
-  color: #073449;
-  background: #edf7f8;
+  justify-content: space-between;
+  gap: .75rem 1.25rem;
+  margin-top: clamp(1.5rem, 4vw, 2.75rem);
+  padding: .9rem 0;
+  border-top: 1px solid #c6f0f248;
+  font-size: .88rem;
 }
-.contact footer :focus-visible { outline-color: #12647b; }
-.university-mark { padding: 0; background: transparent; }
-.university-mark img { width: clamp(112px, 14vw, 156px); height: auto; mix-blend-mode: multiply; }
+.university-mark {
+  display: inline-flex;
+  align-items: center;
+  isolation: isolate;
+  padding: .15rem .45rem;
+  border-radius: .6rem;
+  background: #e4f2f3;
+}
+.university-mark img {
+  width: clamp(114px, 11vw, 142px);
+  height: clamp(72px, 7vw, 88px);
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+.contact-slide-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .55rem .85rem;
+  border: 1px solid #d9f4f36b;
+  border-radius: .45rem;
+  background: #f0ffff0b;
+  text-decoration: none;
+}
+.contact-slide-link:hover { background: #f0ffff1c; }
 
 .fair-home main { background: #061d31; }
 .hero-beacon {
@@ -487,7 +518,6 @@ html.is-still { scroll-behavior: auto; }
   outline-offset: 4px;
   box-shadow: 0 0 1.35rem #ffe9a880;
 }
-.contact footer [data-beam-active] { outline-color: #8a5b13; }
 .contact [data-beam-active]:focus-visible { outline-style: dashed; }
 .contact .section-shell[data-lighthouse-active] > .contact-beam { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
